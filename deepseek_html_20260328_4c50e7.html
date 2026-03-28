@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Serenata | Holistic Homeopathy Clinic</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #1A2F2A;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --white: #ffffff;
+            --light-mint: #EFFAF4;
+            --soft-green: #C4E3CB;
+            --sage: #8FBC94;
+            --calm-blue: #D9EFF7;
+            --deep-teal: #2C5F4A;
+            --warm-sand: #FDF8F0;
+            --dark-overlay: rgba(30, 45, 40, 0.7);
+            --shadow-sm: 0 12px 28px rgba(0, 32, 16, 0.08);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 5rem 0;
+            scroll-margin-top: 5rem;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: #1F3E34;
+            letter-spacing: -0.3px;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--sage);
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--sage);
+            color: #1A2F2A;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--sage);
+            color: #1F3E34;
+        }
+        .btn-outline:hover {
+            background: var(--soft-green);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(143, 188, 148, 0.2);
+        }
+        .btn:hover {
+            background: #7BAF7C;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 22px rgba(100, 130, 100, 0.25);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0ede3;
+            padding: 0.8rem 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2C5F4A;
+        }
+        .logo i {
+            color: var(--sage);
+            margin-right: 8px;
+        }
+        .hamburger {
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #2C5F4A;
+            display: block;
+        }
+        .nav-menu {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding: 1.5rem 0 0.8rem;
+            list-style: none;
+        }
+        .nav-menu.show {
+            display: flex;
+        }
+        .nav-menu li a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2C5F4A;
+            transition: 0.25s;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+        .nav-menu li a:hover {
+            color: #6F9E7A;
+            transform: translateX(5px);
+        }
+
+        /* Hero with robust background image */
+        .hero {
+            height: 95vh;
+            min-height: 650px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            transition: background-image 0.4s ease;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--dark-overlay);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            padding: 0 1.5rem;
+            animation: fadeUp 1s ease-out;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .hero-form {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 0.5rem;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .hero-form input {
+            background: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            min-width: 200px;
+            outline: none;
+        }
+        .hero-form button {
+            background: var(--sage);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1F3E34;
+        }
+        .hero-form button:hover {
+            background: #9ACB9E;
+            transform: scale(1.02);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(35px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Cards & Grids */
+        .grid-2, .grid-3, .conditions-grid, .why-grid, .testimonial-grid, .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(143, 188, 148, 0.2);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+        .doctor-card {
+            text-align: center;
+        }
+        .doctor-img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 5px solid var(--soft-green);
+            transition: 0.3s;
+            background: #e9f2ec;
+        }
+        .condition-item i {
+            font-size: 2.3rem;
+            color: var(--sage);
+            margin-bottom: 0.8rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: #FDFEFD;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid #e3f0e5;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #1F3E34;
+        }
+        .faq-answer {
+            padding: 0 1.5rem 1.2rem 1.5rem;
+            display: none;
+            color: #3b5c4e;
+            border-top: 1px solid #e0f0e2;
+        }
+        .faq-answer.show {
+            display: block;
+        }
+
+        /* Enhanced Contact Section */
+        .contact-enhanced {
+            background: linear-gradient(135deg, var(--light-mint) 0%, var(--calm-blue) 100%);
+            border-radius: 48px;
+            padding: 2.5rem;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .contact-info-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .contact-icon-circle {
+            width: 60px;
+            height: 60px;
+            background: var(--soft-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+        .contact-icon-circle i {
+            font-size: 1.8rem;
+            color: var(--deep-teal);
+        }
+        .contact-detail {
+            font-size: 1.1rem;
+            color: #2C5F4A;
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .business-hours {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+        }
+        .hour-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0ede3;
+        }
+        .hour-item:last-child {
+            border-bottom: none;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-link {
+            width: 44px;
+            height: 44px;
+            background: var(--soft-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-teal);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .social-link:hover {
+            background: var(--sage);
+            transform: translateY(-3px);
+            color: white;
+        }
+        .map-card {
+            overflow: hidden;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+        .map-card iframe {
+            width: 100%;
+            height: 280px;
+            border: 0;
+            display: block;
+        }
+
+        /* Blog images */
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            background: #EFFAF4;
+            transition: filter 0.3s;
+        }
+        .img-loading {
+            filter: blur(6px);
+        }
+        .img-loaded {
+            filter: blur(0);
+        }
+
+        .appointment-form {
+            background: var(--light-mint);
+            border-radius: 32px;
+            padding: 2rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 48px;
+            border: 1px solid #C8DFCE;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--sage);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(143,188,148,0.2);
+        }
+        .error-msg {
+            color: #D1665E;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        .floating-actions {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+        .whatsapp-btn, .call-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            transition: 0.25s;
+            text-decoration: none;
+        }
+        .whatsapp-btn { background: #25D366; }
+        .call-btn { background: #3b7fbd; }
+        .whatsapp-btn:hover, .call-btn:hover { transform: scale(1.08); }
+
+        @media (min-width: 768px) {
+            .hamburger { display: none; }
+            .nav-menu { display: flex !important; flex-direction: row; width: auto; gap: 2rem; padding: 0; }
+            .navbar { flex-wrap: nowrap; }
+            .hero-content h1 { font-size: 3.8rem; }
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3, .conditions-grid, .testimonial-grid, .blog-grid { grid-template-columns: repeat(3, 1fr); }
+            .why-grid { grid-template-columns: repeat(4, 1fr); }
+            .contact-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 767px) {
+            .hero-form { flex-direction: column; background: rgba(0,0,0,0.5); border-radius: 36px; padding: 1rem; width: 90%; margin: 0 auto; }
+            .hero-form input, .hero-form button { width: 100%; }
+            .contact-enhanced { padding: 1.5rem; }
+        }
+        footer {
+            background: #EDF5EF;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <div class="logo"><i class="fas fa-leaf"></i> Serenata</div>
+        <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#doctor">Doctor</a></li>
+            <li><a href="#conditions">Conditions</a></li>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#appointment">Book</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- HERO SECTION - Healing nature/wellness background -->
+<section id="hero" class="hero" style="background-image: linear-gradient(var(--dark-overlay), var(--dark-overlay)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=85');">
+    <div class="hero-content">
+        <h1>Healing from within,<br>naturally</h1>
+        <p>Personalized classical homeopathy — gentle, deep, and lasting. Restore your vital force today.</p>
+        <div class="hero-buttons">
+            <a href="#appointment" class="btn"><i class="fas fa-calendar-alt"></i> Free consultation</a>
+            <a href="#contact" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call us</a>
+        </div>
+        <div class="hero-form">
+            <input type="text" id="heroName" placeholder="Your name" aria-label="Name">
+            <input type="email" id="heroEmail" placeholder="Email address">
+            <button id="heroQuickBtn">Get healing guide <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- About Homeopathy -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About homeopathy</h2>
+        <div class="grid-2">
+            <div class="card"><i class="fas fa-seedling" style="font-size:2rem; color:var(--sage);"></i><h3>Vital force & balance</h3><p>Homeopathy stimulates the body's self-regulation using ultra‑diluted natural substances. Safe, non‑toxic, and holistic.</p></div>
+            <div class="card"><i class="fas fa-brain" style="font-size:2rem; color:var(--sage);"></i><h3>Individualized care</h3><p>Every remedy matches your unique physical, emotional, and mental landscape — treating root cause, not just symptoms.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Doctor Profile - Professional female doctor/naturopath image -->
+<section id="doctor" style="background: var(--light-mint);">
+    <div class="container">
+        <h2 class="section-title">Meet your healer</h2>
+        <div class="doctor-card card" style="max-width:720px; margin:0 auto;">
+            <img class="doctor-img" id="doctorImg" alt="Dr. Meera Sharma - Homeopathy Specialist" 
+                 data-primary="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=85"
+                 data-fallback1="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85"
+                 data-fallback2="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=85"
+                 data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='95' fill='%23C4E3CB'/%3E%3Ctext x='100' y='125' font-size='55' text-anchor='middle' fill='%232C5F4A'%3E👩‍⚕️%3C/text%3E%3C/svg%3E"
+                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23EFFAF4'/%3E%3C/svg%3E"
+                 loading="eager">
+            <h3>Dr. Meera Sharma, MD (Hom)</h3>
+            <p><i class="fas fa-certificate"></i> 18+ years · Classical Homeopath & Mentor</p>
+            <p>Dr. Meera blends timeless homeopathic wisdom with modern diagnostics. Her compassionate approach has helped thousands regain vitality naturally.</p>
+            <div><i class="fas fa-quote-left"></i> True healing emerges when we address emotional, mental & physical layers together.</div>
+        </div>
+    </div>
+</section>
+
+<!-- Conditions Treated -->
+<section id="conditions">
+    <div class="container">
+        <h2 class="section-title">Conditions we treat</h2>
+        <div class="conditions-grid grid-3">
+            <div class="card condition-item text-center"><i class="fas fa-head-side-medical"></i><h4>Migraine & headaches</h4></div>
+            <div class="card condition-item text-center"><i class="fas fa-allergies"></i><h4>Allergies & asthma</h4></div>
+            <div class="card condition-item text-center"><i class="fas fa-frown"></i><h4>Anxiety & depression</h4></div>
+            <div class="card condition-item text-center"><i class="fas fa-joint"></i><h4>Arthritis & joint pain</h4></div>
+            <div class="card condition-item text-center"><i class="fas fa-stethoscope"></i><h4>Skin disorders</h4></div>
+            <div class="card condition-item text-center"><i class="fas fa-lungs"></i><h4>Digestive issues</h4></div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section id="why">
+    <div class="container">
+        <h2 class="section-title">Why Serenata</h2>
+        <div class="why-grid">
+            <div class="card"><i class="fas fa-leaf fa-2x" style="color:var(--sage)"></i><h3>100% natural</h3><p>No chemicals, no side effects.</p></div>
+            <div class="card"><i class="fas fa-user-md fa-2x" style="color:var(--sage)"></i><h3>Expert guidance</h3><p>Globally certified practitioner.</p></div>
+            <div class="card"><i class="fas fa-hand-holding-heart fa-2x" style="color:var(--sage)"></i><h3>Personalized plans</h3><p>Unique remedy for your constitution.</p></div>
+            <div class="card"><i class="fas fa-video fa-2x" style="color:var(--sage)"></i><h3>Online & in‑clinic</h3><p>Healing from anywhere.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" style="background: #F9FEFB;">
+    <div class="container">
+        <h2 class="section-title">Healing stories</h2>
+        <div class="testimonial-grid">
+            <div class="card"><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><p>“After 6 years of severe allergies, I'm symptom‑free. Dr. Meera is a miracle worker.”</p><strong>- Anjali K.</strong></div>
+            <div class="card"><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><p>“My anxiety is gone. Gentle, profound, and lasting. Forever grateful.”</p><strong>- Rohan M.</strong></div>
+            <div class="card"><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star" style="color:#f5b342;"></i><i class="fas fa-star-half-alt" style="color:#f5b342;"></i><p>“My child's eczema improved drastically in 2 months. Natural & safe.”</p><strong>- Sunita V.</strong></div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="container">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <div class="faq-list">
+            <div class="faq-item"><div class="faq-question">Is homeopathy safe for children? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Absolutely. Gentle, non‑toxic, and widely used for all ages including infants and pregnancy when prescribed by a professional.</div></div>
+            <div class="faq-item"><div class="faq-question">How soon will I see improvement? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Acute cases: days to a week. Chronic conditions: 2–8 weeks, with consistent follow‑ups.</div></div>
+            <div class="faq-item"><div class="faq-question">Can I continue my current medication? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, homeopathy works alongside conventional medicine. Always keep your doctors informed.</div></div>
+            <div class="faq-item"><div class="faq-question">Do you offer online consultations? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, worldwide video sessions available. Book easily through our form.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog with relevant health/wellness images -->
+<section id="blog" style="background: #FCFAF7;">
+    <div class="container">
+        <h2 class="section-title">Wellness insights</h2>
+        <div class="blog-grid">
+            <div class="card">
+                <img class="blog-img" id="blog1" alt="Woman meditating for stress relief" loading="lazy" 
+                     data-primary="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=85" 
+                     data-fallback1="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=85" 
+                     data-fallback2="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" 
+                     data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23C4E3CB'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%232C5F4A' text-anchor='middle' dy='.3em'%3E🧘‍♀️ Meditation%3C/text%3E%3C/svg%3E" 
+                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23EFFAF4'/%3E%3C/svg%3E">
+                <h3>5 natural stress remedies</h3>
+                <p>Calm your mind with homeopathic support & lifestyle shifts.</p>
+                <a href="#" style="color:var(--sage); font-weight:500;">Read →</a>
+            </div>
+            <div class="card">
+                <img class="blog-img" id="blog2" alt="Peaceful sleep and rest" loading="lazy" 
+                     data-primary="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=85" 
+                     data-fallback1="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=85" 
+                     data-fallback2="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=85" 
+                     data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23D9EFF7'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%232C5F4A' text-anchor='middle' dy='.3em'%3E😴 Peaceful Sleep%3C/text%3E%3C/svg%3E" 
+                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23EFFAF4'/%3E%3C/svg%3E">
+                <h3>Restful sleep with homeopathy</h3>
+                <p>Constitutional care for insomnia without grogginess.</p>
+                <a href="#" style="color:var(--sage); font-weight:500;">Read →</a>
+            </div>
+            <div class="card">
+                <img class="blog-img" id="blog3" alt="Healthy immune system with herbs" loading="lazy" 
+                     data-primary="https://images.unsplash.com/photo-1505751171710-1f6d0ace5a85?auto=format&fit=crop&w=800&q=85" 
+                     data-fallback1="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=85" 
+                     data-fallback2="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85" 
+                     data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23EFFAF4'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%238FBC94' text-anchor='middle' dy='.3em'%3E🌿 Immune Support%3C/text%3E%3C/svg%3E" 
+                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23EFFAF4'/%3E%3C/svg%3E">
+                <h3>Winter immunity boost</h3>
+                <p>Holistic tips & homeopathic prophylaxis for cold season.</p>
+                <a href="#" style="color:var(--sage); font-weight:500;">Read →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appointment Form -->
+<section id="appointment" style="background: #EFF6F0;">
+    <div class="container">
+        <h2 class="section-title">Request a consultation</h2>
+        <div class="appointment-form">
+            <form id="appointmentForm">
+                <div class="form-group"><input type="text" id="name" placeholder="Full name *" required><div class="error-msg" id="nameError">Name required</div></div>
+                <div class="form-group"><input type="email" id="email" placeholder="Email *" required><div class="error-msg" id="emailError">Valid email required</div></div>
+                <div class="form-group"><input type="tel" id="phone" placeholder="Phone *" required><div class="error-msg" id="phoneError">Enter 10+ digits</div></div>
+                <div class="form-group"><input type="date" id="date" required></div>
+                <div class="form-group"><textarea rows="2" id="message" placeholder="Brief concern (optional)"></textarea></div>
+                <button type="submit" class="btn" style="width:100%;"><i class="fas fa-calendar-check"></i> Book now</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Contact Section with updated phone number -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Connect with us</h2>
+        <div class="contact-enhanced">
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon-circle"><i class="fas fa-phone-alt"></i></div>
+                        <h3>Call or WhatsApp</h3>
+                        <p class="contact-detail"><i class="fas fa-phone"></i> <a href="tel:+917897464377" style="color:#2C5F4A; text-decoration:none; font-size:1.2rem; font-weight:600;">+91 78974 64377</a></p>
+                        <p class="contact-detail"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/917897464377?text=Hello%2C%20I'd%20like%20to%20book%20a%20consultation" style="color:#2C5F4A;">Chat on WhatsApp</a></p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="business-hours" style="margin-top:1.5rem;">
+                        <div class="contact-icon-circle"><i class="fas fa-clock"></i></div>
+                        <h3>Clinic Hours</h3>
+                        <div class="hour-item"><span>Monday - Friday</span><strong>9:00 AM – 7:00 PM</strong></div>
+                        <div class="hour-item"><span>Saturday</span><strong>9:00 AM – 5:00 PM</strong></div>
+                        <div class="hour-item"><span>Sunday</span><strong>Virtual only (10AM–2PM)</strong></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3>Visit Our Sanctuary</h3>
+                        <p>12 Healing Lane, Green Valley,<br>California, 94025, USA</p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:hello@serenata.com" style="color:#2C5F4A;">hello@serenata.com</a></p>
+                    </div>
+                    <div class="map-card" style="margin-top:1.5rem;">
+                        <iframe loading="lazy" src="https://maps.google.com/maps?q=San%20Francisco%20Homeopathy&t=&z=13&output=embed" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container"><i class="fas fa-leaf"></i> Serenata Homeopathy — gentle, deep, lasting healing<br>© 2025 Serenata Clinic | Holistic Wellness</div>
+</footer>
+
+<div class="floating-actions">
+    <a href="https://wa.me/917897464377?text=Hello%2C%20I'd%20like%20to%20book%20a%20consultation" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+917897464377" class="call-btn"><i class="fas fa-phone-alt"></i></a>
+</div>
+
+<script>
+    // Advanced image fallback system
+    function loadImageWithFallback(imgElement) {
+        if (!imgElement) return;
+        const urls = [];
+        if (imgElement.dataset.primary) urls.push(imgElement.dataset.primary);
+        if (imgElement.dataset.fallback1) urls.push(imgElement.dataset.fallback1);
+        if (imgElement.dataset.fallback2) urls.push(imgElement.dataset.fallback2);
+        if (imgElement.dataset.placeholder) urls.push(imgElement.dataset.placeholder);
+        
+        if (urls.length === 0) return;
+        
+        let attemptIndex = 0;
+        imgElement.classList.add('img-loading');
+        
+        function tryNext() {
+            if (attemptIndex >= urls.length) {
+                imgElement.classList.remove('img-loading');
+                imgElement.classList.add('img-loaded');
+                return;
+            }
+            const testImg = new Image();
+            testImg.onload = () => {
+                imgElement.src = urls[attemptIndex];
+                imgElement.classList.remove('img-loading');
+                imgElement.classList.add('img-loaded');
+            };
+            testImg.onerror = () => {
+                attemptIndex++;
+                tryNext();
+            };
+            testImg.src = urls[attemptIndex];
+        }
+        tryNext();
+    }
+    
+    // Apply to all images with data-primary attribute
+    document.querySelectorAll('img[data-primary]').forEach(img => {
+        if (img.complete && img.naturalWidth === 0) {
+            loadImageWithFallback(img);
+        } else {
+            img.addEventListener('error', () => loadImageWithFallback(img));
+            if (!img.src || img.src.includes('svg')) loadImageWithFallback(img);
+        }
+    });
+    
+    // Hero background robust fallback (multiple healing/nature layers)
+    const heroSection = document.getElementById('hero');
+    const heroBackgrounds = [
+        'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=85',
+        'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1600&q=85',
+        'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1600&q=85',
+        'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1600&q=85'
+    ];
+    let heroBgAttempt = 0;
+    function tryHeroBackground(index) {
+        if (index >= heroBackgrounds.length) return;
+        const testBg = new Image();
+        testBg.onload = () => {
+            heroSection.style.backgroundImage = `linear-gradient(var(--dark-overlay), var(--dark-overlay)), url('${heroBackgrounds[index]}')`;
+            heroSection.style.backgroundSize = 'cover';
+            heroSection.style.backgroundPosition = 'center';
+        };
+        testBg.onerror = () => tryHeroBackground(index + 1);
+        testBg.src = heroBackgrounds[index];
+    }
+    tryHeroBackground(0);
+    
+    // Hamburger & navigation
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    hamburger?.addEventListener('click', () => navMenu.classList.toggle('show'));
+    document.querySelectorAll('.nav-menu a').forEach(link => link.addEventListener('click', () => navMenu.classList.remove('show')));
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+    
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+        const q = item.querySelector('.faq-question');
+        const ans = item.querySelector('.faq-answer');
+        q.addEventListener('click', () => {
+            const isOpen = ans.classList.contains('show');
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('show'));
+            if (!isOpen) ans.classList.add('show');
+            const icon = q.querySelector('i');
+            if (icon) icon.style.transform = ans.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+    });
+    
+    // Form validation
+    const form = document.getElementById('appointmentForm');
+    form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+        const phoneDigits = phone.replace(/\D/g, '');
+        if (!name) { document.getElementById('nameError').style.display = 'block'; valid = false; } else { document.getElementById('nameError').style.display = 'none'; }
+        if (!emailRegex.test(email)) { document.getElementById('emailError').style.display = 'block'; valid = false; } else { document.getElementById('emailError').style.display = 'none'; }
+        if (phoneDigits.length < 10) { document.getElementById('phoneError').style.display = 'block'; valid = false; } else { document.getElementById('phoneError').style.display = 'none'; }
+        if (valid) { alert(`Thank you ${name}! We'll contact you soon at ${phone}.`); form.reset(); }
+        else alert('Please correct the fields.');
+    });
+    
+    document.getElementById('heroQuickBtn')?.addEventListener('click', () => {
+        const name = document.getElementById('heroName').value.trim();
+        const email = document.getElementById('heroEmail').value.trim();
+        if (!name || !email) alert('Please enter name and email to receive free guide.');
+        else alert(`Thanks ${name}, check your inbox for the healing guide!`);
+    });
+    
+    // Scroll animations
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.12 });
+    sections.forEach(section => observer.observe(section));
+    window.addEventListener('load', () => sections.forEach(s => { if (s.getBoundingClientRect().top < window.innerHeight-100) s.classList.add('visible'); }));
+</script>
+</body>
+</html>
